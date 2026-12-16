@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>30 秒自我介紹提詞卡</title>
-<meta name="claude:search" content="手機用的大字提詞卡，放 30 秒自我介紹的新版「沒想到」系列第 1～5 週（插座、水管、追加、管委會、客變）、舊版三篇和一個完整版，可切換版本、調整字的大小、在手機上直接改稿。底部有大數字計時器與進度條，27 秒變橘、30 秒變紅（完整版以 60 秒計），支援的手機會震動提醒。上台模式只留稿子和計時器，像主播用的讀稿機。">
+<meta name="claude:search" content="手機用的大字提詞卡，放 30 秒自我介紹的新版「沒想到」系列第 1～5 週（插座、水管、追加、管委會、客變）、大型聚會用的大會版（30、60、15 秒）、舊版三篇和一個完整版，可切換版本、調整字的大小、在手機上直接改稿。底部有大數字計時器與進度條，27 秒變橘、30 秒變紅（完整版和大會 60 以 60 秒計、大會 15 以 15 秒計），支援的手機會震動提醒。上台模式只留稿子和計時器，像主播用的讀稿機。">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#151515">
 <meta name="mobile-web-app-capable" content="yes">
@@ -79,6 +79,9 @@ body.stage main{padding-top:max(22px,env(safe-area-inset-top))}
     <button id="v8" data-v="8" aria-pressed="false">4 管委會</button>
     <button id="v9" data-v="9" aria-pressed="false">5 客變</button>
     <button id="v4" data-v="4" aria-pressed="false">完整版</button>
+    <button id="v10" data-v="10" aria-pressed="false">大會30</button>
+    <button id="v11" data-v="11" aria-pressed="false">大會60</button>
+    <button id="v12" data-v="12" aria-pressed="false">大會15</button>
     <button id="v1" data-v="1" aria-pressed="false">舊新成屋</button>
     <button id="v2" data-v="2" aria-pressed="false">舊老家</button>
     <button id="v3" data-v="3" aria-pressed="false">舊觸發句</button>
@@ -96,7 +99,7 @@ body.stage main{padding-top:max(22px,env(safe-area-inset-top))}
   </div>
   <div class="legend" id="legend">
     <span class="s">／</span> 小停，不換氣　<span class="b">／／</span> 換氣　<span class="p">停</span> 停一拍　<strong>紅字</strong> 加重<br>
-    精簡版 27 秒數字變橘、30 秒變紅；完整版 57 秒變橘、60 秒變紅（支援的手機會震動）。秒數是估的，以你實際唸的為準。
+    30 秒的稿 27 秒數字變橘、30 秒變紅；完整版和大會60 是 57 秒變橘、60 秒變紅；大會15 是 12 秒變橘、15 秒變紅（支援的手機會震動）。秒數是估的，以你實際唸的為準。
     <span id="note"></span>
   </div>
 </main>
@@ -167,7 +170,29 @@ const 原稿 = {
     "客變截止前，／／我先幫你看**平面圖**，／該改的一次改。／／",
     "這週請幫我留意：／買了**預售屋**、／還沒客變的朋友。／／",
     "（停）**你沒想到的，／集思先想到**。"],
+  10: ["各位貴賓，／家裡裝潢過的，／請**舉手**。（停）",
+    "有沒有一件事，／是你**沒想到**的？（停）",
+    "我是集思室內設計的陳勝寶，／**Paul**。／／",
+    "動工前，我用 **3D** 先畫出你的家，／／插座、收納、預算，先確認。／／",
+    "我想認識：／**房仲店長**、／建商代銷。／／",
+    "（停）**你沒想到的，／集思先想到**。"],
+  11: ["各位貴賓、各位夥伴，大家好。／／",
+    "家裡裝潢過的，／請**舉手**。（停）",
+    "有沒有一件事，／是你**沒想到**的？（停）",
+    "床頭沒插座、／櫃子不夠放、／預算**一路追加**。／／",
+    "我是集思室內設計的陳勝寶，／叫我 **Paul**。／／",
+    "我在台中做住宅設計，／新成屋、老屋、透天都做。／／",
+    "動工前，我用 **3D** 先畫出你的家，／／這些事，一項一項先確認。／／",
+    "有位客人在評論寫：／／很多我們沒注意到的地方，／／他都會幫忙**把關跟提醒**。／／",
+    "今天想認識：／**房仲店長**、／建商代銷。／／",
+    "屋主看房子，／我可以陪看、先抓預算，／／幫房仲**促成交**。／／",
+    "（停）我是 **Paul**，／**你沒想到的，／集思先想到**。"],
+  12: ["裝潢最怕**沒想到**。（停）",
+    "我是集思室內設計的陳勝寶，／**Paul**。／／",
+    "想認識：**房仲店長**。",
+    "（停）**你沒想到的，／集思先想到**。"],
 };
+const 目標秒 = { 4: 60, 11: 60, 12: 15 };
 
 let 能存 = true;
 const 讀 = k => { try { return localStorage.getItem(k); } catch (e) { 能存 = false; return null; } };
@@ -200,7 +225,8 @@ function 估(lines) {
   for (const d of 純.match(/\d+/g) || []) n += d.length <= 2 ? d.length : d.length + 1;
   for (const w of 純.match(/[A-Za-z]+/g) || []) n += /^[A-Z]{1,3}$/.test(w) ? w.length : Math.max(1, (w.match(/[aeiouy]+/gi) || []).length);
   const 秒 = n / 4 + 小 * 0.2 + 換 * 0.5 + 停 * 1.0;
-  return `約 ${n} 字・一般語速約 ${Math.round(秒)} 秒` + (版 === 4 ? "（計時以 60 秒為準）" : 秒 > 30 ? "，超過 30 秒" : "") + (改過(版) ? "（你改過的版本）" : "");
+  const g = 目標();
+  return `約 ${n} 字・一般語速約 ${Math.round(秒)} 秒` + (g !== 30 ? `（計時以 ${g} 秒為準）` : "") + (秒 > g ? `，超過 ${g} 秒` : "") + (改過(版) ? "（你改過的版本）" : "");
 }
 function 顯示() {
   document.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v == 版));
@@ -237,7 +263,7 @@ $("restore").addEventListener("click", () => {
   delete 暫存[版]; 寫("tp30-v" + 版, null); $("draft").value = 原稿[版].join("\n");
 });
 
-const 目標 = () => 版 === 4 ? 60 : 30;
+const 目標 = () => 目標秒[版] || 30;
 let 起點 = null, 已過 = 0, 計時器 = null, 震過 = 0, 鎖 = null;
 const 震 = p => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} };
 async function 不睡() {
