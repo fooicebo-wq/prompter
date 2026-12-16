@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>30 秒自我介紹提詞卡</title>
-<meta name="claude:search" content="手機用的大字提詞卡，放 30 秒自我介紹的新版兩篇、舊版三篇和一個完整版，可切換版本、調整字的大小、在手機上直接改稿。底部有大數字計時器與進度條，27 秒變橘、30 秒變紅（完整版以 60 秒計），支援的手機會震動提醒。上台模式只留稿子和計時器，像主播用的讀稿機。">
+<meta name="claude:search" content="手機用的大字提詞卡，放 30 秒自我介紹的新版「沒想到」系列第 1～5 週（插座、水管、追加、管委會、客變）、舊版三篇和一個完整版，可切換版本、調整字的大小、在手機上直接改稿。底部有大數字計時器與進度條，27 秒變橘、30 秒變紅（完整版以 60 秒計），支援的手機會震動提醒。上台模式只留稿子和計時器，像主播用的讀稿機。">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#151515">
 <meta name="mobile-web-app-capable" content="yes">
@@ -28,7 +28,8 @@ body{min-height:100%;margin:0;background:var(--bg);color:var(--ink);overflow-x:c
 header{position:sticky;top:0;z-index:3;background:var(--bar);border-bottom:2px solid var(--line);
   padding:max(10px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left))}
 h1{margin:0 0 8px;font-size:20px;font-weight:700}
-.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.seg button{padding:6px 4px;white-space:nowrap}
 button{font:inherit;font-size:20px;min-height:48px;padding:6px 10px;border:2px solid var(--ink);border-radius:12px;
   background:var(--btn);color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
 button:focus-visible{outline:3px solid var(--breath);outline-offset:2px}
@@ -72,12 +73,15 @@ body.stage main{padding-top:max(22px,env(safe-area-inset-top))}
 <header>
   <h1>30 秒自我介紹</h1>
   <div class="seg" role="group" aria-label="選版本">
-    <button id="v5" data-v="5" aria-pressed="true">新版・新成屋</button>
-    <button id="v6" data-v="6" aria-pressed="false">新版・老屋</button>
-    <button id="v1" data-v="1" aria-pressed="false">新成屋</button>
-    <button id="v2" data-v="2" aria-pressed="false">老家翻新</button>
-    <button id="v3" data-v="3" aria-pressed="false">觸發句</button>
+    <button id="v5" data-v="5" aria-pressed="true">1 插座</button>
+    <button id="v6" data-v="6" aria-pressed="false">2 水管</button>
+    <button id="v7" data-v="7" aria-pressed="false">3 追加</button>
+    <button id="v8" data-v="8" aria-pressed="false">4 管委會</button>
+    <button id="v9" data-v="9" aria-pressed="false">5 客變</button>
     <button id="v4" data-v="4" aria-pressed="false">完整版</button>
+    <button id="v1" data-v="1" aria-pressed="false">舊新成屋</button>
+    <button id="v2" data-v="2" aria-pressed="false">舊老家</button>
+    <button id="v3" data-v="3" aria-pressed="false">舊觸發句</button>
   </div>
 </header>
 <main>
@@ -144,6 +148,24 @@ const 原稿 = {
     "我是集思室內設計的陳勝寶，／**Paul**。／／",
     "動工前，我先看屋況，／／管線、漏水、預算，先講清楚。／／",
     "這週請幫我留意：／／爸媽家**住了三十年**、／想整理的朋友。／／",
+    "（停）**你沒想到的，／集思先想到**。"],
+  7: ["各位，／裝潢到一半，／才聽到：**要另外加錢**。（停）",
+    "預算，／就這樣**一路往上加**。／／",
+    "我是集思室內設計的陳勝寶，／**Paul**。／／",
+    "動工前，報價**每一項**寫清楚，／／做什麼、用什麼料，先講好。／／",
+    "這週請幫我留意：／拿到報價、／**看不懂**的朋友。／／",
+    "（停）**你沒想到的，／集思先想到**。"],
+  8: ["各位，／工班到了，／才知道**管委會沒核准**。（停）",
+    "這一等，／**工期**就往後延。／／",
+    "我是集思室內設計的陳勝寶，／**Paul**。／／",
+    "動工前，／管委會的裝修申請，／／我先幫你**送件**。／／",
+    "這週想認識：／大樓的**總幹事**、／物業經理。／／",
+    "（停）**你沒想到的，／集思先想到**。"],
+  9: ["各位，／預售屋交屋才發現，／**客變截止了**。（停）",
+    "現在改，／就要**拆掉重做**。／／",
+    "我是集思室內設計的陳勝寶，／**Paul**。／／",
+    "客變截止前，／／我先幫你看**平面圖**，／該改的一次改。／／",
+    "這週請幫我留意：／買了**預售屋**、／還沒客變的朋友。／／",
     "（停）**你沒想到的，／集思先想到**。"],
 };
 
