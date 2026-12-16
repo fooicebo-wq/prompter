@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>30 秒自我介紹提詞卡</title>
-<meta name="claude:search" content="手機用的大字提詞卡，放 30 秒自我介紹的三個精簡版和一個完整版，可切換版本、調整字的大小、在手機上直接改稿。底部有大數字計時器與進度條，27 秒變橘、30 秒變紅（完整版以 60 秒計），支援的手機會震動提醒。上台模式只留稿子和計時器，像主播用的讀稿機。">
+<meta name="claude:search" content="手機用的大字提詞卡，放 30 秒自我介紹的新版兩篇、舊版三篇和一個完整版，可切換版本、調整字的大小、在手機上直接改稿。底部有大數字計時器與進度條，27 秒變橘、30 秒變紅（完整版以 60 秒計），支援的手機會震動提醒。上台模式只留稿子和計時器，像主播用的讀稿機。">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#151515">
 <meta name="mobile-web-app-capable" content="yes">
@@ -40,6 +40,7 @@ main{flex:1;padding:18px max(16px,env(safe-area-inset-right)) 24px max(16px,env(
 .b{color:var(--breath);font-weight:800}
 .p{display:inline-block;color:#fff;background:var(--stop);border-radius:.3em;font-size:.55em;padding:0 .35em;vertical-align:middle;line-height:1.5}
 strong{color:var(--hot);font-weight:800}
+strong.nw{white-space:nowrap}
 .legend{font-size:17px;color:var(--muted);line-height:1.9;border-top:2px solid var(--line);margin-top:22px;padding-top:12px}
 .legend .p{font-size:15px}
 textarea{width:100%;min-height:55vh;font:inherit;font-size:20px;line-height:1.7;padding:12px;border:2px solid var(--ink);
@@ -71,7 +72,9 @@ body.stage main{padding-top:max(22px,env(safe-area-inset-top))}
 <header>
   <h1>30 秒自我介紹</h1>
   <div class="seg" role="group" aria-label="選版本">
-    <button id="v1" data-v="1" aria-pressed="true">新成屋</button>
+    <button id="v5" data-v="5" aria-pressed="true">新版・新成屋</button>
+    <button id="v6" data-v="6" aria-pressed="false">新版・老屋</button>
+    <button id="v1" data-v="1" aria-pressed="false">新成屋</button>
     <button id="v2" data-v="2" aria-pressed="false">老家翻新</button>
     <button id="v3" data-v="3" aria-pressed="false">觸發句</button>
     <button id="v4" data-v="4" aria-pressed="false">完整版</button>
@@ -130,6 +133,18 @@ const 原稿 = {
     "動工前，我先用 **3D** 把你的家畫出來，／／連建材、施工細節都先把關，／／讓你**看得到**，／也住得安心。／／",
     "這週請幫我留意兩種朋友：／／剛交屋的**新成屋**屋主，／／還有想幫**老家翻新**的朋友。／／",
     "（停）**裝修前，先看見你的家**。／／找集思室內設計，／**夢想中的家，完美落地**。"],
+  5: ["各位，／搬進新家才發現，／**床頭沒有插座**。（停）",
+    "這時候再改，／就要**敲牆**了。／／",
+    "我是集思室內設計的陳勝寶，／**Paul**。／／",
+    "動工前，我用 **3D** 先畫出你的家，／／插座、收納、預算，先確認。／／",
+    "這週請幫我留意：／剛拿到**新成屋鑰匙**的朋友。／／",
+    "（停）**你沒想到的，／集思先想到**。"],
+  6: ["各位，／老房子一拆開，／才發現**水管鏽了**。（停）",
+    "這時候才換，／預算就**追加**。／／",
+    "我是集思室內設計的陳勝寶，／**Paul**。／／",
+    "動工前，我先看屋況，／／管線、漏水、預算，先講清楚。／／",
+    "這週請幫我留意：／／爸媽家**住了三十年**、／想整理的朋友。／／",
+    "（停）**你沒想到的，／集思先想到**。"],
 };
 
 let 能存 = true;
@@ -141,13 +156,13 @@ const 稿 = v => { const s = 暫存[v] ?? 讀("tp30-v" + v); return s ? s.split(
 const 改過 = v => (暫存[v] ?? 讀("tp30-v" + v)) != null;
 
 const $ = id => document.getElementById(id);
-let 版 = Number(讀("tp30-ver")) || 1;
-if (!原稿[版]) 版 = 1;
+let 版 = Number(讀("tp30-ver")) || 5;
+if (!原稿[版]) 版 = 5;
 let 字 = Number(讀("tp30-fs")) || 34;
 
 function 轉(t) {
   return t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/\*\*(.+?)\*\*/g, (m, s) => `<strong${s.replace(/[／（停）\s]/g, "").length <= 6 ? ' class="nw"' : ""}>${s}</strong>`)
     .replace(/（停）/g, '<span class="p">停</span> ')
     .replace(/／／/g, "\u0001").replace(/／/g, "\u0002")
     .replace(/\u0001/g, '<span class="b">／／</span>')

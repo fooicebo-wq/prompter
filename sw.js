@@ -1,5 +1,5 @@
 // 離線可用：先給快取，同時在背景抓新版，下次打開就是新的
-const 快取名 = "prompter-v1";
+const 快取名 = "prompter-v2";
 const 檔案 = ["./", "index.html", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(快取名).then(c => c.addAll(檔案))); self.skipWaiting(); });
 self.addEventListener("activate", e => {
